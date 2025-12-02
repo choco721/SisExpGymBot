@@ -2,6 +2,8 @@
 % rules.pl  - Motor experto de selección de rutinas
 % ----------------------------------------------------------
 
+:- discontiguous exercise/6.
+
 % ===========================
 % NIVELES
 % ===========================
