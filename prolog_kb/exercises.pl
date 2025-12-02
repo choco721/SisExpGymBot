@@ -1,31 +1,24 @@
 % ----------------------------------------------------------
-% exercises.pl  - Base de conocimiento de ejercicios
-% ----------------------------------------------------------
-% exercise(Nombre, Grupo, Objetivo, NivelMin, Equipamiento, LesionContra).
-%
-% Grupos:      pecho, espalda, piernas, hombros, core
-% Objetivos:   ganar_masa, bajar_grasa, fuerza
-% Niveles:     principiante, intermedio, avanzado
-% Equipamiento: peso_corporal, mancuernas, gym_completo
-% LesionContra: ninguna, rodilla, espalda, hombro, muneca
+% exercises.pl  - Catálogo de ejercicios
+% exercise(Nombre, Grupo, Objetivo, Munecain, Equipamiento, LesionContra)
 % ----------------------------------------------------------
 
 
-% ==========================================================
-% OBJETIVO: GANAR MASA
-% ==========================================================
+% Ganar masa
+exercise(Press_banca_plano, Pecho, Ganar_masa, Principiante, Gym_completo, Ninguna).
+exercise(Press_banca_inclinado, Pecho, Ganar_masa, Intermedio, Gym_completo, Ninguna).
+exercise(Aperturas_mancuernas_plano, Pecho, Ganar_masa, Principiante, Mancuernas, Ninguna).
+exercise(Flexiones_lastradas, Pecho, Ganar_masa, Principiante, Peso_corporal, Ninguna).
+exercise(Flexiones_diamante, Pecho, Ganar_masa, Principiante, Peso_corporal, Muneca).
 
 % -------- PECHO --------
 
-% Peso corporal
-exercise(flexiones_normales, pecho, ganar_masa, principiante, peso_corporal, ninguna).
-exercise(flexiones_abiertas, pecho, ganar_masa, principiante, peso_corporal, muneca).
-exercise(flexiones_diamante, pecho, ganar_masa, intermedio, peso_corporal, muneca).
+% Bajar grasa
+exercise(Flexiones_suelo, Pecho, Bajar_grasa, Principiante, Peso_corporal, Ninguna).
+exercise(Flexiones_inclinadas, Pecho, Bajar_grasa, Principiante, Peso_corporal, Muneca).
 
-% Mancuernas
-exercise(press_mancuernas_plano, pecho, ganar_masa, principiante, mancuernas, ninguna).
-exercise(press_mancuernas_inclinado, pecho, ganar_masa, intermedio, mancuernas, hombro).
-exercise(aperturas_mancuernas_banco, pecho, ganar_masa, intermedio, mancuernas, hombro).
+% Fuerza
+exercise(Press_banca_pesado, Pecho, Fuerza, Intermedio, Gym_completo, Hombro).
 
 % Gym completo
 exercise(press_banca_plano_barra, pecho, ganar_masa, principiante, gym_completo, hombro).
@@ -34,19 +27,22 @@ exercise(contractora_pecho, pecho, ganar_masa, principiante, gym_completo, ningu
 
 % -------- ESPALDA --------
 
-% Peso corporal
-exercise(remo_invertido, espalda, ganar_masa, principiante, peso_corporal, ninguna).
+% Ganar masa
+exercise(Remo_barra, Espalda, Ganar_masa, Intermedio, Gym_completo, Espalda).
+exercise(Remo_mancuerna, Espalda, Ganar_masa, Principiante, Mancuernas, Ninguna).
+exercise(Jalon_pecho, Espalda, Ganar_masa, Principiante, Gym_completo, Ninguna).
+exercise(Remador_peso_corporal, Espalda, Ganar_masa, Principiante, Peso_corporal, Espalda).
 
 % Mancuernas
 exercise(remo_mancuernas, espalda, ganar_masa, principiante, mancuernas, espalda).
 exercise(pullover_mancuernas, espalda, ganar_masa, intermedio, mancuernas, hombro).
 
-% Gym completo
-exercise(jalon_pecho_polea, espalda, ganar_masa, principiante, gym_completo, hombro).
-exercise(remo_barra, espalda, ganar_masa, intermedio, gym_completo, espalda).
-exercise(dominadas_asistidas, espalda, ganar_masa, principiante, gym_completo, ninguna).
+% Bajar grasa
+exercise(Remador_en_maquina, Espalda, Bajar_grasa, Principiante, Gym_completo, Espalda).
+exercise(Superman_suelo, Espalda, Bajar_grasa, Principiante, Peso_corporal, Espalda).
 
-% -------- PIERNAS --------
+% Fuerza
+exercise(Peso_muerto_convencional, Espalda, Fuerza, Intermedio, Gym_completo, Espalda).
 
 % Peso corporal
 exercise(sentadilla_peso_corporal, piernas, ganar_masa, principiante, peso_corporal, rodilla).
@@ -56,20 +52,21 @@ exercise(puente_gluteos, piernas, ganar_masa, principiante, peso_corporal, ningu
 exercise(zancadas_mancuernas, piernas, ganar_masa, principiante, mancuernas, rodilla).
 exercise(peso_muerto_rumano_mancuernas, piernas, ganar_masa, intermedio, mancuernas, espalda).
 
-% Gym completo
-exercise(sentadilla_barra, piernas, ganar_masa, intermedio, gym_completo, rodilla).
-exercise(prensa_45, piernas, ganar_masa, principiante, gym_completo, rodilla).
-exercise(curl_femoral_maquina, piernas, ganar_masa, principiante, gym_completo, ninguna).
+% Ganar masa
+exercise(Sentadilla_libre, Piernas, Ganar_masa, Intermedio, Gym_completo, Rodilla).
+exercise(Prensa_45, Piernas, Ganar_masa, Principiante, Gym_completo, Rodilla).
+exercise(Zancadas_mancuernas, Piernas, Ganar_masa, Intermedio, Mancuernas, Rodilla).
+exercise(Sentadilla_peso_corporal, Piernas, Ganar_masa, Principiante, Peso_corporal, Rodilla).
+exercise(Sentadilla_balgariana_peso_corporal, Piernas, Ganar_masa, Principiante, Peso_corporal, Rodilla).
 
 % -------- HOMBROS --------
 
-% Peso corporal
-exercise(pike_push_up_principiante, hombros, ganar_masa, principiante, peso_corporal, hombro).
-exercise(elevaciones_frontales_suelo, hombros, ganar_masa, principiante, peso_corporal, ninguna).
+% Bajar grasa
+exercise(Sentadilla_sin_peso, Piernas, Bajar_grasa, Principiante, Peso_corporal, Rodilla).
+exercise(Step_up_banco, Piernas, Bajar_grasa, Principiante, Peso_corporal, Rodilla).
 
-% Mancuernas
-exercise(press_militar_mancuernas, hombros, ganar_masa, principiante, mancuernas, hombro).
-exercise(elevaciones_laterales_mancuernas, hombros, ganar_masa, intermedio, mancuernas, hombro).
+% Fuerza
+exercise(Sentadilla_frontal_pesada, Piernas, Fuerza, Avanzado, Gym_completo, Rodilla).
 
 % Gym completo
 exercise(press_militar_barra, hombros, ganar_masa, intermedio, gym_completo, hombro).
@@ -78,136 +75,32 @@ exercise(face_pull_polea, hombros, ganar_masa, principiante, gym_completo, ningu
 
 % -------- CORE --------
 
-% Peso corporal
-exercise(crunch_abdominal, core, ganar_masa, principiante, peso_corporal, ninguna).
-exercise(plancha_isometrica, core, ganar_masa, principiante, peso_corporal, ninguna).
-
-% Mancuernas
-exercise(russian_twist_mancuernas, core, ganar_masa, intermedio, mancuernas, espalda).
-
-% Gym completo
-exercise(crunch_maquina, core, ganar_masa, principiante, gym_completo, ninguna).
-exercise(rueda_abdominal, core, ganar_masa, intermedio, gym_completo, espalda).
-
-
-% ==========================================================
-% OBJETIVO: BAJAR GRASA
-% ==========================================================
-
-% -------- PECHO --------
-
-% Peso corporal
-exercise(flexiones_inclinadas, pecho, bajar_grasa, principiante, peso_corporal, muneca).
-exercise(flexiones_ritmo, pecho, bajar_grasa, intermedio, peso_corporal, muneca).
-
-% Mancuernas
-exercise(press_mancuernas_plano_liviano, pecho, bajar_grasa, principiante, mancuernas, ninguna).
-
-% Gym completo
-exercise(press_maquina_pecho, pecho, bajar_grasa, principiante, gym_completo, ninguna).
-
-% -------- ESPALDA --------
-
-% Peso corporal
-exercise(remo_invertido_pies_atras, espalda, bajar_grasa, principiante, peso_corporal, ninguna).
-
-% Mancuernas
-exercise(remo_mancuernas_alternado, espalda, bajar_grasa, principiante, mancuernas, espalda).
-
-% Gym completo
-exercise(jalon_pecho_agarre_abierto, espalda, bajar_grasa, principiante, gym_completo, hombro).
-
-% -------- PIERNAS --------
-
-% Peso corporal
-exercise(sentadilla_a_aire, piernas, bajar_grasa, principiante, peso_corporal, rodilla).
-exercise(stepup_banco, piernas, bajar_grasa, principiante, peso_corporal, rodilla).
-
-% Mancuernas
-exercise(sentadilla_copa_mancuerna, piernas, bajar_grasa, principiante, mancuernas, rodilla).
-
-% Gym completo
-exercise(prensa_45_liviana, piernas, bajar_grasa, principiante, gym_completo, rodilla).
+% Ganar masa
+exercise(Press_militar_mancuernas, Hombros, Ganar_masa, Principiante, Mancuernas, Ninguna).
+exercise(Press_militar_barra, Hombros, Ganar_masa, Intermedio, Gym_completo, Hombro).
+exercise(Elevaciones_laterales, Hombros, Ganar_masa, Principiante, Mancuernas, Hombro).
+exercise(Pike_push_up, Hombros, Ganar_masa, Intermedio, Peso_corporal, Hombro).
 
 % -------- HOMBROS --------
 
-% Peso corporal
-exercise(elevaciones_frontales_sin_peso, hombros, bajar_grasa, principiante, peso_corporal, ninguna).
+% Bajar grasa
+exercise(Circulos_brazos, Hombros, Bajar_grasa, Principiante, Peso_corporal, Hombro).
 
-% Mancuernas
-exercise(elevaciones_laterales_livianas, hombros, bajar_grasa, principiante, mancuernas, hombro).
-
-% Gym completo
-exercise(press_hombro_maquina, hombros, bajar_grasa, principiante, gym_completo, hombro).
-
-% -------- CORE --------
-
-% Peso corporal
-exercise(mountain_climbers, core, bajar_grasa, intermedio, peso_corporal, rodilla).
-exercise(plancha_isometrica_larga, core, bajar_grasa, principiante, peso_corporal, ninguna).
-
-% Mancuernas
-exercise(russian_twist_liviano, core, bajar_grasa, principiante, mancuernas, espalda).
-
-% Gym completo
-exercise(crunch_en_polea, core, bajar_grasa, intermedio, gym_completo, espalda).
-
-
-% ==========================================================
-% OBJETIVO: FUERZA
-% ==========================================================
-
-% -------- PECHO --------
-
-% Peso corporal
-exercise(flexiones_lastradas, pecho, fuerza, intermedio, peso_corporal, muneca).
-
-% Mancuernas
-exercise(press_mancuernas_pesado, pecho, fuerza, intermedio, mancuernas, hombro).
-
-% Gym completo
-exercise(press_banca_plano_pesado, pecho, fuerza, intermedio, gym_completo, hombro).
-
-% -------- ESPALDA --------
-
-% Peso corporal
-exercise(dominadas_pronacion, espalda, fuerza, intermedio, peso_corporal, hombro).
-
-% Mancuernas
-exercise(remo_mancuernas_pesado, espalda, fuerza, intermedio, mancuernas, espalda).
-
-% Gym completo
-exercise(peso_muerto_convencional, espalda, fuerza, avanzado, gym_completo, espalda).
-
-% -------- PIERNAS --------
-
-% Peso corporal
-exercise(sentadilla_pistol_asistida, piernas, fuerza, avanzado, peso_corporal, rodilla).
-
-% Mancuernas
-exercise(peso_muerto_rumano_pesado, piernas, fuerza, intermedio, mancuernas, espalda).
-
-% Gym completo
-exercise(sentadilla_barra_profunda, piernas, fuerza, avanzado, gym_completo, rodilla).
-
-% -------- HOMBROS --------
-
-% Peso corporal
-exercise(pike_push_up, hombros, fuerza, intermedio, peso_corporal, hombro).
-
-% Mancuernas
-exercise(press_militar_mancuernas_pesado, hombros, fuerza, intermedio, mancuernas, hombro).
+% Fuerza
+exercise(Press_militar_de_pie, Hombros, Fuerza, Intermedio, Gym_completo, Hombro).
 
 % Gym completo
 exercise(press_militar_barra_pesado, hombros, fuerza, intermedio, gym_completo, hombro).
 
 % -------- CORE --------
 
-% Peso corporal
-exercise(plancha_lastrada, core, fuerza, intermedio, peso_corporal, espalda).
+% Ganar masa
+exercise(Crunch_abdominal, Core, Ganar_masa, Principiante, Peso_corporal, Espalda).
+exercise(Elevaciones_piernas_colgado, Core, Ganar_masa, Intermedio, Gym_completo, Espalda).
 
-% Mancuernas
-exercise(farmers_walk_mancuernas, core, fuerza, intermedio, mancuernas, ninguna).
+% Bajar grasa
+exercise(Plancha_abdominal, Core, Bajar_grasa, Principiante, Peso_corporal, Ninguna).
+exercise(Mountain_climbers, Core, Bajar_grasa, Principiante, Peso_corporal, Muneca).
 
-% Gym completo
-exercise(good_mornings_barra, core, fuerza, avanzado, gym_completo, espalda).
+% Fuerza
+exercise(Rollout_rueda, Core, Fuerza, Intermedio, Gym_completo, Espalda).
